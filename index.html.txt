@@ -1,0 +1,263 @@
+Index.html
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For You</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0f0f0f;
+      color: #f2f2f2;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 60px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    h1, h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    p {
+      font-size: 1rem;
+      margin-bottom: 14px;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    p.delay-1 { animation-delay: 0.5s; }
+    p.delay-2 { animation-delay: 1s; }
+    p.delay-3 { animation-delay: 1.5s; }
+    p.delay-4 { animation-delay: 2s; }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    button {
+      background: transparent;
+      border: 1px solid #aaa;
+      color: #f2f2f2;
+      padding: 12px 20px;
+      margin: 8px;
+      border-radius: 24px;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #f2f2f2;
+      color: #0f0f0f;
+    }
+
+    input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #aaa;
+      color: #f2f2f2;
+      padding: 10px;
+      font-size: 1rem;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .soft {
+      color: #cfcfcf;
+      font-size: 0.9rem;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ENTRY -->
+<section id="entry" class="center">
+  <h2>This page is meant for one person.</h2>
+  <p>Are you Ju?</p>
+  <div>
+    <button onclick="deny()">No</button>
+    <button onclick="verify()">Yes</button>
+  </div>
+</section>
+
+<!-- VERIFICATION -->
+<section id="verify" class="center hidden">
+  <p>Just to be sure it’s really you.</p>
+  <p>When did we start counting on us?</p>
+  <input type="text" id="dateInput" placeholder="DD/MM/YYYY" />
+  <div>
+    <button onclick="checkDate()">Proceed</button>
+  </div>
+</section>
+
+<!-- PAGE 1 -->
+<section id="page1" class="hidden">
+  <p class="delay-1">Hi love.</p>
+  <p class="delay-2">I’ve been thinking a lot,</p>
+  <p class="delay-3">about what to say, and how to say it.</p>
+  <p class="delay-4">If you’re here, it means you chose to step in — and that already means a lot to me.</p>
+</section>
+
+<!-- PAGE 2 -->
+<section id="page2" class="hidden">
+  <p>I had time to think.</p>
+  <p>About what happened.</p>
+  <p>About what I said.</p>
+  <p>About what I did wrong.</p>
+  <p>About what I didn’t hear when I should have.</p>
+  <p>About how I got defensive when I should have seen things from your side.</p>
+
+  <p>I was busy explaining myself, when what you needed was understanding and safety.</p>
+
+  <p>I should have done better.</p>
+  <p>I should have handled things better.</p>
+  <p>I should have been more mature.</p>
+
+  <p>I’m sorry for making you feel unheard, disappointed, and disrespected.</p>
+  <p>That was never what I wanted for you.</p>
+
+  <p>Pasensya na. Alam kong nasaktan kita.</p>
+</section>
+
+<!-- PAGE 3 -->
+<section id="page3" class="hidden">
+  <p>There are still things about us that I carry with me.</p>
+  <p>Being there for each other on hard days.</p>
+  <p>Our bebe time.</p>
+  <p>Late talks and long calls.</p>
+  <p>Muted video calls — sleeping, crying, eating.</p>
+  <p>You blushing when I stared a little too long.</p>
+  <p>Roblox nights.</p>
+  <p>Dig To Escape — still my favorite.</p>
+  <p>Heartopia. Fishing dates. One bed. One space.</p>
+  <p>Our playlist.</p>
+
+  <p>Those weren’t just moments.</p>
+  <p>They were our happiness pills.</p>
+
+  <p>And you…</p>
+  <p>You are something precious to me.</p>
+  <p>Someone valuable.</p>
+  <p>Someone I genuinely care about.</p>
+</section>
+
+<!-- PAGE 4 -->
+<section id="page4" class="center hidden">
+  <h1>I choose you.</h1>
+  <p>Not perfectly.</p>
+  <p>But sincerely.</p>
+
+  <p>Not because things are easy.</p>
+  <p>But because you matter to me — even when things get hard.</p>
+
+  <p>I will still choose you.</p>
+
+  <h2>Will you be my Valentine?</h2>
+
+  <p class="soft">
+    Whatever your answer is,<br/>
+    I want it to be honest — and safe.
+  </p>
+
+  <div>
+    <button onclick="yes()">Yes</button>
+    <button onclick="time()">I need time</button>
+  </div>
+</section>
+
+<!-- PAGE 5A -->
+<section id="yesPage" class="center hidden">
+  <p>Thank you for trusting me again.</p>
+  <p>I don’t promise perfection.</p>
+  <p>But I promise effort, patience, understanding — and choosing you with respect.</p>
+
+  <p>Pipiliin pa rin kita.</p>
+</section>
+
+<!-- PAGE 5B -->
+<section id="timePage" class="center hidden">
+  <p>Thank you for being honest with me.</p>
+  <p>I respect your pace.</p>
+  <p>Even if your answer is no, my respect doesn’t change.</p>
+  <p>Neither does the care I have for you.</p>
+
+  <p>I’ll be here.</p>
+  <p>Without pressure.</p>
+
+  <p>I love you.</p>
+  <p>Mahal kita.</p>
+  <p>Mai tumse bohot pyaar karti hoon.</p>
+</section>
+
+<script>
+  function deny() {
+    alert("Uh-oh hold up human! This space isn’t for you. Pass the phone to Ju.");
+  }
+
+  function verify() {
+    document.getElementById('entry').classList.add('hidden');
+    document.getElementById('verify').classList.remove('hidden');
+  }
+
+  function checkDate() {
+    const date = document.getElementById('dateInput').value;
+    if (date === "25/07/2025") {
+      alert("You’re home now, Ju <3");
+      document.getElementById('verify').classList.add('hidden');
+      document.getElementById('page1').classList.remove('hidden');
+      document.getElementById('page2').classList.remove('hidden');
+      document.getElementById('page3').classList.remove('hidden');
+      document.getElementById('page4').classList.remove('hidden');
+    } else {
+      alert("HAHAHA GOTCHU. Pass the phone to Ju.");
+    }
+  }
+
+  function yes() {
+    document.getElementById('page4').classList.add('hidden');
+    document.getElementById('yesPage').classList.remove('hidden');
+  }
+
+  function time() {
+    document.getElementById('page4').classList.add('hidden');
+    document.getElementById('timePage').classList.remove('hidden');
+  }
+</script>
+
+</body>
+</html>
